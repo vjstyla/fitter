@@ -2,12 +2,12 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y wget ca-certificates && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /go/src/fitter_cli
+WORKDIR /go/src/fitter
 
-ARG FITTER_CLI_VERSION=v0.3.8
+ARG FITTER_VERSION=1.0.20
 
-RUN wget -O fitter_cli https://github.com/PxyUp/fitter/releases/download/${FITTER_CLI_VERSION}/fitter_cli_${FITTER_CLI_VERSION}-linux-amd64
+RUN wget -O fitter https://github.com/PxyUp/fitter/releases/download/v${FITTER_VERSION}/fitter_v${FITTER_VERSION}-linux-amd64
 
-RUN chmod u+x fitter_cli
+RUN chmod u+x fitter
 
-ENTRYPOINT ["/go/src/fitter_cli/fitter_cli"]
+ENTRYPOINT ["/go/src/fitter/fitter"]
