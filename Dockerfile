@@ -1,8 +1,10 @@
-FROM --platform=linux/amd64 ghcr.io/pxyup/fitter_base:latest
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y wget ca-certificates && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /go/src/fitter_cli
 
-ARG FITTER_CLI_VERSION
+ARG FITTER_CLI_VERSION=v0.3.8
 
 RUN wget -O fitter_cli https://github.com/PxyUp/fitter/releases/download/${FITTER_CLI_VERSION}/fitter_cli_${FITTER_CLI_VERSION}-linux-amd64
 
